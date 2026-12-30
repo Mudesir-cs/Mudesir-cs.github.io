@@ -2,17 +2,195 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mudesir Mama, web developer</title>
- <link rel="stylesheet" href="mudesir.css">
+ <style>
+:root {
+  --bg:#f6f5ff; --card:#fff; --ink:#14122b; --mute:#56537a;
+  --a:#5b3df5; --b:#c2306e; --line:#dedaf6;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --bg:#0b0a1a; --card:#15132c; --ink:#f1efff; --mute:#aaa6d0;
+    --a:#a592ff; --b:#ff7ab0; --line:#2b2850;
+    color-scheme: dark;
+  }
+}
+:root[data-theme=dark] {
+  --bg:#0b0a1a; --card:#15132c; --ink:#f1efff; --mute:#aaa6d0;
+  --a:#a592ff; --b:#ff7ab0; --line:#2b2850;
+  color-scheme: dark;
+}
+
+/* Bu'uura */
+*, *:before, *:after { box-sizing: inherit; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px));
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 17px/1.65 "Bricolage Grotesque", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 85% 0, color-mix(in srgb, var(--b) 18%, transparent), transparent 40%),
+    radial-gradient(circle at 0 25%, color-mix(in srgb, var(--a) 20%, transparent), transparent 45%),
+    var(--bg);
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 10;
+}
+main { max-width: 980px; margin: auto; padding: 0 20px; }
+
+/* Menu */
+nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 12px 0;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  backdrop-filter: blur(10px);
+}
+a { color: var(--a); }
+nav a { color: var(--ink); text-decoration: none; font-weight: 700; }
+nav a:hover { color: var(--a); }
+a:focus-visible { outline: 3px solid var(--b); outline-offset: 3px; }
+
+/* Header fi suraa */
+header {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 56px 0 76px;
+}
+h1 {
+  font-size: clamp(3.2rem, 11vw, 6.2rem);
+  line-height: .95;
+  letter-spacing: -.04em;
+  margin: 0 0 22px;
+  padding-bottom: 6px;
+  background: linear-gradient(100deg, var(--a), var(--b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h2 { font-size: 2.2rem; margin: 0 0 24px; }
+h3 { margin: 0 0 8px; font-size: 1.3rem; }
+p { margin: 0 0 14px; }
+.m { color: var(--mute); }
+figure {
+  margin: 0;
+  padding: 7px;
+  border-radius: 50%;
+  background: conic-gradient(var(--a), var(--b), var(--a));
+  box-shadow: 0 25px 70px color-mix(in srgb, var(--a) 40%, transparent);
+}
+img {
+  display: block;
+  width: 100%;
+  border-radius: 50%;
+  border: 6px solid var(--bg);
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  margin: 10px 10px 0 0;
+  padding: 13px 24px;
+  border-radius: 40px;
+  background: linear-gradient(100deg, var(--a), var(--b));
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s;
+}
+.btn + .btn {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn:hover { transform: translateY(-3px); }
+
+/* Kutaalee, kaardii, dandeettii */
+section { padding: 44px 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px;
+  transition: transform .2s, border-color .2s;
+}
+article:hover { transform: translateY(-6px); border-color: var(--a); }
+article b { display: block; font-size: 2rem; color: var(--b); margin-bottom: 10px; }
+ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 9px 18px;
+  font-weight: 700;
+}
+#contact {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 44px 20px;
+  margin: 30px 0;
+}
+.follow { margin: 28px 0 14px; }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.social a {
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.social a:hover { border-color: var(--a); color: var(--a); }
+footer { text-align: center; color: var(--mute); padding: 10px 0 30px; }
+
+/* Bilbila */
+@media (max-width: 700px) {
+  header { grid-template-columns: 1fr; text-align: center; padding-top: 26px; }
+  figure { order: -1; width: 100%; max-width: 270px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
 </head>
 <body><main>
-<nav><a href="#about">About</a><a href="#work">Projects</a>
+<nav><a href="#about">About</a><a href="#goal">Goal</a><a href="#work">Projects</a>
 <a href="#contact">Contact</a></nav>
 <header><div><h1>Mudesir Mama</h1>
-<p>Full-stack web developer building portfolio and personal websites.</p>
-<p class="m">Based in Adamaa, Oromia, Ethiopia. Available for remote and local projects.</p>
+<p>Full-stack web developer building portfolio and personal websites. Aspiring Cybersecurity Specialist.</p>
+<p class="m">Currently a student at Mattu University, Ethiopia. Available for remote and local projects.</p>
 <a class="btn" href="#contact">Hire me</a>
 <a class="btn" href="#work">See my projects</a></div>
-<img src="Mmude.jpg" alt="Mudesir Mama">
+<figure><img src="Mmude.jpg" alt="Mudesir Mama"></figure>
+</header>
 <section id="about"><h2>About me</h2>
 <p>I am a third-year BSc Computer Science student at Mattu University, expecting to graduate in 2027.
  I speak Afaan Oromo, Amharic and English.</p>
@@ -21,6 +199,9 @@
 <li>JavaScript</li><li>PHP</li>
 <li>Databases</li><li>Networking fundamentals</li>
 </ul>
+</section>
+<section id="goal"><h2>My goal: cybersecurity</h2>
+<p>In the future I want to become a Cybersecurity Specialist, helping to protect websites, networks and people’s data. My background in web development, databases and networking fundamentals is where I am starting from.</p>
 </section>
 <section id="work"><h2>Projects</h2>
 <div class="grid">
@@ -39,11 +220,17 @@
 <h2>Let’s work together</h2>
 <p>Need a portfolio or personal website? Contact me!</p>
 <a class="btn" href="mailto:mudesirmamma45@gmail.com">Email me</a>
-<a class="btn" href="https://wa.me/+251947168904" target="_blank" rel="noopener">Message on WhatsApp</a>
+<a class="btn" href="https://wa.me/251947168904" target="_blank" rel="noopener">Message on WhatsApp</a>
 <p class="m" style="margin-top:18px">mudesirmamma45@gmail.com<br></p>
-<p style="margin-top:18px">
-  <a class="btn" href="https://t.me/@Michu4k" target="_blank" rel="noopener">Telegram</a>
-  <a class="btn" href="https://www.tiktok.com/@tish_125" target="_blank" rel="noopener">TikTok</a>
-</p>
+<h3 class="follow">Find me on social media</h3>
+<div class="social">
+  <a href="https://www.facebook.com/USERNAME" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://github.com/Mudesir-cs" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://x.com/Michu45k" target="_blank" rel="noopener">X</a>
+  <a href="https://www.instagram.com/michu45k" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://wa.me/251947168904" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://t.me/Michu4k" target="_blank" rel="noopener">Telegram</a>
+  <a href="https://www.tiktok.com/@tish_125" target="_blank" rel="noopener">TikTok</a>
+</div>
 </section>
 <footer>© 2026 Mudesir Mama</footer></main></body></html>
